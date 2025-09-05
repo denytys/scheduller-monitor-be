@@ -62,7 +62,7 @@ class Timeline_model extends CI_Model
     public function get_ecert_out($limit = 3)
     {
         return $this->ecertdb->select('id_cert, send_to, last_update')
-            ->from('ecert_out')
+            ->from('eah_out')
             ->order_by('last_update', 'DESC')
             ->limit($limit)
             ->get()

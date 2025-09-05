@@ -25,7 +25,7 @@ class Dashboard_model extends CI_Model
                 $dateField = 'tgl_cert';
                 break;
             case 'ecertout':
-                $table = 'ecert_out';
+                $table = 'eah_out';
                 $dateField = 'tgl_cert';
                 break;
             case 'ephytoout':

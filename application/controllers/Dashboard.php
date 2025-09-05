@@ -18,7 +18,7 @@ class Dashboard extends CI_Controller
 
         $ecert_in = $this->db->where('YEAR(tgl_cert)', $year)->count_all_results('ecert_in');
         $ephyto_in = $this->db->where('YEAR(tgl_cert)', $year)->count_all_results('ephyto_in');
-        $ecert_out = $this->db->where('YEAR(tgl_cert)', $year)->count_all_results('ecert_out');
+        $eah_out = $this->db->where('YEAR(tgl_cert)', $year)->count_all_results('eah_out');
         $ephyto_out = $this->db->where('YEAR(tgl_cert)', $year)->count_all_results('ephyto_out');
 
         // ambil dari db_declaration
@@ -28,7 +28,7 @@ class Dashboard extends CI_Controller
             'year' => $year,
             'ecert_in' => $ecert_in,
             'ephyto_in' => $ephyto_in,
-            'ecert_out' => $ecert_out,
+            'eah_out' => $eah_out,
             'ephyto_out' => $ephyto_out,
             'passq'      => $passq['total_data']
         ];
