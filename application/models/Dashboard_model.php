@@ -120,12 +120,12 @@ class Dashboard_model extends CI_Model
     {
         $query = $this->db
             ->select('tgl_cert, no_cert, doc_type, komoditi, neg_tuju, upt, send_to')
-            ->from('ecert_out')
+            ->from('eah_out')
             ->order_by('tgl_cert', 'DESC')
             ->get();
 
         return [
-            'total_data' => $this->db->count_all('ecert_out'),
+            'total_data' => $this->db->count_all('eah_out'),
             'data' => $query->result_array()
         ];
     }
