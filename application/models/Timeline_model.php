@@ -69,12 +69,15 @@ class Timeline_model extends CI_Model
             ->result_array();
     }
 
-    public function get_telnet_logs($limit = 3)
+    public function get_telnet_logs()
     {
-        return $this->db_declaration->select('status, created_at')
+        return $this->db_declaration
+            ->select('host, status, created_at')
             ->from('telnet_log')
-            ->order_by('created_at', 'DESC')
-            ->limit($limit)
+            ->where('created_at = (SELECT MAX(created_at) 
+                               FROM telnet_log t2 
+                               WHERE t2.host = telnet_log.host)', null, false)
+            ->order_by('host', 'ASC')
             ->get()
             ->result_array();
     }
